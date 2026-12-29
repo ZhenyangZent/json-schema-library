@@ -75,7 +75,7 @@ export function reduceDependencies({ node, data, key, pointer, path }: JsonSchem
     }
 
     let workingNode = node.compileSchema(node.schema, node.evaluationPath, node.schemaLocation);
-    let required = workingNode.schema.required ?? [];
+    let required = Array.isArray(workingNode.schema.required) ? [...workingNode.schema.required] : [];
 
     let dynamicId = "";
     const dependentRequired = node.dependentRequired;
